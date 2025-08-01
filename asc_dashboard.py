@@ -145,8 +145,9 @@ if show_customer:
 if show_inventory:
     st.markdown("---");
     st.header("📦 Inventory Management")
-    inv_df = combined_df.groupby('Product').agg(
-        {'Units Sold': 'sum', 'Stock on Hand': 'first', 'Restock Threshold': 'first'}).reset_index()
+    inv_df = (
+        combined_df.groupby('Product').agg(
+        {'Units Sold': 'sum', 'Stock on Hand': 'first', 'Restock Threshold': 'first'}).reset_index())
     c1, c2 = st.columns(2)
     with c1:
         fig_stock_vs_sold = px.bar(inv_df, x='Product', y=['Units Sold', 'Stock on Hand'], barmode='group',
